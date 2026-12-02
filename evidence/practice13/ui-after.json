@@ -1,0 +1,19 @@
+{
+  "stage": "after",
+  "checks": [
+    {
+      "size": "desktop",
+      "requested121": "unavailable",
+      "feedback": "Requested duration: 121 minutes. Maximum allowed: 120 minutes. Shorten the interval and try again.",
+      "requested120": "available",
+      "horizontalOverflow": false
+    },
+    {
+      "size": "mobile",
+      "requested121": "unavailable",
+      "feedback": "Requested duration: 121 minutes. Maximum allowed: 120 minutes. Shorten the interval and try again.",
+      "requested120": "available",
+      "horizontalOverflow": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "stage": "before",
+  "checks": [
+    {
+      "size": "desktop",
+      "requested121": "unavailable",
+      "feedback": "Interval is 121 minutes long, which exceeds the 120-minute maximum.",
+      "requested120": "available",
+      "horizontalOverflow": false
+    },
+    {
+      "size": "mobile",
+      "requested121": "unavailable",
+      "feedback": "Interval is 121 minutes long, which exceeds the 120-minute maximum.",
+      "requested120": "available",
+      "horizontalOverflow": false
+    }
+  ]
+}
