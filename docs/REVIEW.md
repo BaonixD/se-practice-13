@@ -1,0 +1,16 @@
+# Practice 11 read-only code review
+
+A separate Codex reviewer inspected the actual Bolt Version 18 diff from the bookmarked Version 16, the repository instructions, the feature acceptance criteria and a draft README. The Version 18 export had no README or new tests when Bolt hit its plan's token limit. The reviewer made no edits. Codex then checked the findings against code and normal functional tests.
+
+| Finding and severity | Evidence in Version 18 | Independent verification and disposition |
+| --- | --- | --- |
+| Vite plugin cannot load (P1) | `src/server/explainPlugin.ts:3–18` imports `../src/lib/*` from inside `src/server`. `vite.config.ts:4,8` loads it eagerly. | Confirmed by the failed V18 build and tests. Corrected import paths as a prerequisite to demo and regression testing. |
+| Older explanation can overwrite a new interval (P2) | `src/App.tsx:39–43,55–62` clears state on edits but writes the response from every request. | Confirmed by control flow. Priority repair 1. The component is scoped to the selected interval, cancels pending work on unmount and validates each response against local facts before displaying it. |
+| Unsupported adapter claims can pass (P2) | `src/lib/mockAdapter.ts:87–120` relies on substring checks and ignores exact key shape. | Confirmed by the review of the validator. Priority repair 2. Accept the exact approved phrase and schema or return rule-based fallback. Added tests for invented details, extra sentences and contradictory text. |
+| Validation loses the original input length (P2) | `src/App.tsx:30–32,45–56` parses before validating the raw field. | Confirmed by parsing a leading-zero value. Validate raw field length before conversion. Independent route tests cover malformed and oversized JSON. |
+| Failure simulation is a mutable HTTP setting (P2) | `src/server/explainPlugin.ts:23,44–50,182–225` combines process-wide state with permissive CORS. | Confirmed by inspection. The final demo config is server-scoped with no HTTP configuration route. |
+| Reason precedence can differ from the checker (P2) | `src/lib/reasonCode.ts:6–12` searches display messages in another order. | Confirmed by inspecting the 500–650 interval. Structured codes now originate at the original rule sites. Legacy checker output and messages are preserved. |
+| Timeout simulation skips the deadline (P3) | `src/lib/mockAdapter.ts:48–53` returns a flag. `src/server/explainPlugin.ts:117–126` starts a timer per request. | Confirmed by inspection. An asynchronous simulation exercises the real deadline. A timer test confirms cancellation and cleanup. |
+| Prompt comparison and tests were incomplete (P3) | `src/lib/systemInstructions.ts:9–30` lists variants; the handler only re-exports the default. | Confirmed from the export. Added the prompt comparison, structured adapter input and tests. |
+
+The two priority behavior repairs are response ownership and factual agreement. The import corrections, input validation, structured reason selection, and mock deadline were needed to finish the incomplete draft. The classroom mock is ready for demonstration after the checks documented in the submission. Provider integration and model-specific evaluation are outside this mock exercise.

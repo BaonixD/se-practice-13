@@ -1,0 +1,58 @@
+import type { CheckResult, IntervalInput, Room } from './types';
+import { DAY_BOUND } from './time';
+
+const MAX_DURATION = 120;
+
+// Two intervals [aStart, aEnd) and [bStart, bEnd) overlap iff they share a
+// non-zero-length span. Touching endpoints (aEnd === bStart) are allowed.
+function intervalsOverlap(a: IntervalInput, b: IntervalInput): boolean {
+  return a.start < b.end && b.start < a.end;
+}
+
+export function checkAvailability(
+  room: Room,
+  start: number,
+  end: number,
+  currentTime: number
+): CheckResult {
+  room.bookings.reverse();
+  const reasons: string[] = [];
+  const warnings: string[] = [];
+
+  // AC1: 0 <= start < end <= 1440 and start strictly after current time.
+  if (start < 0 || end > DAY_BOUND || start >= end) {
+    reasons.push(
+      'Invalid interval. Enter a start that is earlier than end, within 00:00–24:00 (0–1440 minutes).'
+    );
+  }
+  if (start <= currentTime) {
+    reasons.push(
+      `Start time must be strictly after the current time (${currentTime} min / 09:00).`
+    );
+  }
+
+  // AC2: Reject an interval longer than 120 minutes.
+  if (end - start > MAX_DURATION) {
+    reasons.push(
+      `Interval is ${end - start} minutes long, which exceeds the 120-minute maximum.`
+    );
+  }
+
+  // AC3: Reject when the selected room is blocked.
+  if (room.blocked) {
+    reasons.push(`${room.name} is currently blocked and cannot be booked.`);
+  }
+
+  // AC4: Reject overlapping an existing booking (touching endpoints allowed).
+  if (start < end && start >= 0 && end <= DAY_BOUND) {
+    const overlap = room.bookings.find((b) => intervalsOverlap({ start, end }, b));
+    if (overlap) {
+      reasons.push(
+        `Overlaps an existing booking (${overlap.label}). Touching endpoints are allowed.`
+      );
+    }
+  }
+
+  const decision = reasons.length === 0 ? 'available' : 'unavailable';
+  return { decision, reasons, warnings };
+}

@@ -1,0 +1,10 @@
+
+ RUN  v2.1.9 /tmp/cc-agent/71805084/project
+
+ ✓ tmp-bugA-fix/src/lib/checkAvailability.test.ts (19 tests | 18 skipped) 5ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 18 skipped (19)
+   Start at  18:14:02
+   Duration  2.91s (transform 161ms, setup 0ms, collect 106ms, tests 5ms, environment 0ms, prepare 1.14s)
+

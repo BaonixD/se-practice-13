@@ -1,0 +1,84 @@
+
+ RUN  v2.1.9 /tmp/cc-agent/71805084/project
+
+ ❯ tmp-bugA-run/src/lib/checkAvailability.test.ts (19 tests | 4 failed) 93ms
+   × checkAvailability: Practice 07 suite > T01: 660–720 is available when it touches the booking end (AC4) 6ms
+     → expected 'unavailable' to be 'available' // Object.is equality
+   × checkAvailability: Practice 07 suite > T08: 570–600 is available when it touches the booking start (AC4) 14ms
+     → expected 'unavailable' to be 'available' // Object.is equality
+   × checkAvailability: Practice 07 suite > T15: booking data is unchanged after accepted and rejected calls (AC5) 0ms
+     → expected 'unavailable' to be 'available' // Object.is equality
+   × checkAvailability: Practice 07 suite > T19: 660–780 is available in a gap touching both bookings at 120 minutes (AC2, AC4) 1ms
+     → expected 'unavailable' to be 'available' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tmp-bugA-run/src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T01: 660–720 is available when it touches the booking end (AC4)
+AssertionError: expected 'unavailable' to be 'available' // Object.is equality
+
+Expected: "available"
+Received: "unavailable"
+
+ ❯ tmp-bugA-run/src/lib/checkAvailability.test.ts:20:29
+     18|   it('T01: 660–720 is available when it touches the booking end (AC4)'…
+     19|     const result = checkAvailability(makeRoom(), 660, 720, CURRENT_TIM…
+     20|     expect(result.decision).toBe('available');
+       |                             ^
+     21|   });
+     22| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tmp-bugA-run/src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T08: 570–600 is available when it touches the booking start (AC4)
+AssertionError: expected 'unavailable' to be 'available' // Object.is equality
+
+Expected: "available"
+Received: "unavailable"
+
+ ❯ tmp-bugA-run/src/lib/checkAvailability.test.ts:55:29
+     53|   it('T08: 570–600 is available when it touches the booking start (AC4…
+     54|     const result = checkAvailability(makeRoom(), 570, 600, CURRENT_TIM…
+     55|     expect(result.decision).toBe('available');
+       |                             ^
+     56|   });
+     57| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tmp-bugA-run/src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T15: booking data is unchanged after accepted and rejected calls (AC5)
+AssertionError: expected 'unavailable' to be 'available' // Object.is equality
+
+Expected: "available"
+Received: "unavailable"
+
+ ❯ tmp-bugA-run/src/lib/checkAvailability.test.ts:98:31
+     96| 
+     97|     const accepted = checkAvailability(room, 660, 720, CURRENT_TIME);
+     98|     expect(accepted.decision).toBe('available');
+       |                               ^
+     99|     expect(room).toEqual(original);
+    100| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tmp-bugA-run/src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T19: 660–780 is available in a gap touching both bookings at 120 minutes (AC2, AC4)
+AssertionError: expected 'unavailable' to be 'available' // Object.is equality
+
+Expected: "available"
+Received: "unavailable"
+
+ ❯ tmp-bugA-run/src/lib/checkAvailability.test.ts:135:29
+    133|     });
+    134|     const result = checkAvailability(room, 660, 780, CURRENT_TIME);
+    135|     expect(result.decision).toBe('available');
+       |                             ^
+    136|   });
+    137| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 15 passed (19)
+   Start at  17:49:17
+   Duration  1.73s (transform 112ms, setup 0ms, collect 103ms, tests 93ms, environment 0ms, prepare 510ms)
+

@@ -1,0 +1,10 @@
+--- evidence/practice08/BUG-B-checkAvailability.ts.txt	2026-10-28 18:24:45.345193606 +0000
++++ tmp-bugB-fix/src/lib/checkAvailability.ts	2026-10-28 18:25:18.637195046 +0000
+@@ -15,7 +15,6 @@
+   end: number,
+   currentTime: number
+ ): CheckResult {
+-  room.bookings.reverse();
+   const reasons: string[] = [];
+   const warnings: string[] = [];
+ 

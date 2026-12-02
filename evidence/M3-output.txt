@@ -1,0 +1,47 @@
+
+ RUN  v2.1.9 /tmp/cc-agent/71805084/project/.temp/m3-mutant
+
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T01: 660–720 is available when it touches the booking end (AC4)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T02: 540–570 is unavailable because start equals now (AC1)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T03: 720–720 is unavailable because duration is zero (AC1)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T04: 750–720 is unavailable because the interval is reversed (AC1)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T05: 1380–1441 is unavailable because end exceeds 1440 (AC1)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T06: 720–840 is available at exactly 120 minutes (AC2)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T07: 720–841 is unavailable at 121 minutes (AC2)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T08: 570–600 is available when it touches the booking start (AC4)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T09: 630–690 is unavailable on partial overlap (AC4)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T10: 570–690 is unavailable when it contains the booking (AC4)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T11: 615–645 is unavailable when inside the booking (AC4)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T12: 600–660 is unavailable when identical to the booking (AC4)
+ × src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T13: 660–720 is unavailable when the room is blocked (AC3)
+   → expected 'available' to be 'unavailable' // Object.is equality
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T14: 630–690 is available when the room has no bookings (AC4)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T15: booking data is unchanged after accepted and rejected calls (AC5)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T16: 1380–1440 is available as the valid end-of-day boundary (AC1)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T17: 750–810 is unavailable when it overlaps only the second booking (AC4)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T18: 541–551 is available when start is just after now (AC1)
+ ✓ src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T19: 660–780 is available in a gap touching both bookings at 120 minutes (AC2, AC4)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T13: 660–720 is unavailable when the room is blocked (AC3)
+AssertionError: expected 'available' to be 'unavailable' // Object.is equality
+
+Expected: "unavailable"
+Received: "available"
+
+ ❯ src/lib/checkAvailability.test.ts:80:29
+     78|   it('T13: 660–720 is unavailable when the room is blocked (AC3)', () …
+     79|     const result = checkAvailability(makeRoom({ blocked: true }), 660,…
+     80|     expect(result.decision).toBe('unavailable');
+       |                             ^
+     81|   });
+     82| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  15:34:34
+   Duration  2.71s (transform 107ms, setup 0ms, collect 150ms, tests 17ms, environment 0ms, prepare 847ms)
+

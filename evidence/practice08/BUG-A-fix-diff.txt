@@ -1,0 +1,11 @@
+--- evidence/practice08/BUG-A-checkAvailability.ts.txt	2026-10-28 18:13:16.187864584 +0000
++++ tmp-bugA-fix/src/lib/checkAvailability.ts	2026-10-28 18:13:48.067863349 +0000
+@@ -6,7 +6,7 @@
+ // Two intervals [aStart, aEnd) and [bStart, bEnd) overlap iff they share a
+ // non-zero-length span. Touching endpoints (aEnd === bStart) are allowed.
+ function intervalsOverlap(a: IntervalInput, b: IntervalInput): boolean {
+-  return a.start <= b.end && b.start <= a.end;
++  return a.start < b.end && b.start < a.end;
+ }
+ 
+ export function checkAvailability(

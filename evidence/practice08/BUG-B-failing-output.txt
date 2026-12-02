@@ -1,0 +1,53 @@
+
+ RUN  v2.1.9 /tmp/cc-agent/71805084/project
+
+ ❯ tmp-bugB/src/lib/checkAvailability.test.ts (19 tests | 1 failed) 17ms
+   × checkAvailability: Practice 07 suite > T15: booking data is unchanged after accepted and rejected calls (AC5) 11ms
+     → expected { id: 'room-test', …(3) } to deeply equal { id: 'room-test', …(3) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tmp-bugB/src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T15: booking data is unchanged after accepted and rejected calls (AC5)
+AssertionError: expected { id: 'room-test', …(3) } to deeply equal { id: 'room-test', …(3) }
+
+- Expected
++ Received
+
+  Object {
+    "blocked": false,
+    "bookings": Array [
+      Object {
+-       "end": 660,
+-       "label": "10:00–11:00",
+-       "start": 600,
+-     },
+-     Object {
+        "end": 840,
+        "label": "13:00–14:00",
+        "start": 780,
++     },
++     Object {
++       "end": 660,
++       "label": "10:00–11:00",
++       "start": 600,
+      },
+    ],
+    "id": "room-test",
+    "name": "Test Room",
+  }
+
+ ❯ tmp-bugB/src/lib/checkAvailability.test.ts:99:18
+     97|     const accepted = checkAvailability(room, 660, 720, CURRENT_TIME);
+     98|     expect(accepted.decision).toBe('available');
+     99|     expect(room).toEqual(original);
+       |                  ^
+    100| 
+    101|     const rejected = checkAvailability(room, 630, 690, CURRENT_TIME);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  18:17:44
+   Duration  2.02s (transform 176ms, setup 0ms, collect 109ms, tests 17ms, environment 0ms, prepare 530ms)
+

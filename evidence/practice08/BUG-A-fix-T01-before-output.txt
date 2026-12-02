@@ -1,0 +1,30 @@
+
+ RUN  v2.1.9 /tmp/cc-agent/71805084/project
+
+ ❯ tmp-bugA-fix/src/lib/checkAvailability.test.ts (19 tests | 1 failed | 18 skipped) 46ms
+   × checkAvailability: Practice 07 suite > T01: 660–720 is available when it touches the booking end (AC4) 44ms
+     → expected 'unavailable' to be 'available' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tmp-bugA-fix/src/lib/checkAvailability.test.ts > checkAvailability: Practice 07 suite > T01: 660–720 is available when it touches the booking end (AC4)
+AssertionError: expected 'unavailable' to be 'available' // Object.is equality
+
+Expected: "available"
+Received: "unavailable"
+
+ ❯ tmp-bugA-fix/src/lib/checkAvailability.test.ts:20:29
+     18|   it('T01: 660–720 is available when it touches the booking end (AC4)'…
+     19|     const result = checkAvailability(makeRoom(), 660, 720, CURRENT_TIM…
+     20|     expect(result.decision).toBe('available');
+       |                             ^
+     21|   });
+     22| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 skipped (19)
+   Start at  18:13:39
+   Duration  2.37s (transform 104ms, setup 0ms, collect 100ms, tests 46ms, environment 0ms, prepare 637ms)
+

@@ -1,0 +1,18 @@
+Command: npm test
+Node: v22.23.4 | npm: 10.9.9 | Vite: 5.4.8 | Vitest: 2.1.9
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /tmp/cc-agent/71805084/project
+
+ ✓ src/lib/checkAvailability.test.ts (17 tests) 7ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  12:53:58
+   Duration  1.99s (transform 59ms, setup 0ms, collect 97ms, tests 7ms, environment 0ms, prepare 614ms)
+
+
+(exit 0, 2860ms)

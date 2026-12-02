@@ -1,0 +1,15 @@
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /home/project
+
+ ✓ src/lib/checkAvailability.test.ts (21 tests) 9ms
+ ✓ src/lib/time.test.ts (8 tests) 3ms
+
+ Test Files  2 passed (2)
+      Tests  29 passed (29)
+   Start at  15:43:14
+   Duration  443ms (transform 65ms, setup 0ms, collect 52ms, tests 12ms, environment 0ms, prepare 177ms)
+
