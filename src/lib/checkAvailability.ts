@@ -46,7 +46,7 @@ export function evaluateAvailability(room: Room, start: number, end: number, cur
   // AC2: Reject an interval longer than 120 minutes.
   if (end - start > MAX_DURATION) {
     addReason('too_long',
-      `Interval is ${end - start} minutes long, which exceeds the 120-minute maximum.`
+      `Requested duration: ${end - start} minutes. Maximum allowed: ${MAX_DURATION} minutes. Shorten the interval and try again.`
     );
   }
 
