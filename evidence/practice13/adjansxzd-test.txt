@@ -6,38 +6,13 @@
 [1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/Adilzhan/se-practice-13[39m
 
  [32m✓[39m src/lib/time.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m✓[39m src/lib/durationFeedback.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 4[2mms[22m[39m
  [32m✓[39m src/lib/checkAvailability.test.ts [2m([22m[2m21 tests[22m[2m)[22m[90m 10[2mms[22m[39m
- [31m❯[39m src/lib/durationFeedback.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[90m 12[2mms[22m[39m
-[31m   [31m×[31m Practice 13: duration feedback regression[2m > [22mrejects 121 minutes with actionable feedback and preserves bookings[90m 10[2mms[22m[31m[39m
-[31m     → expected [ Array(1) ] to deeply equal [ Array(1) ][39m
- [32m✓[39m src/lib/explain.test.ts [2m([22m[2m24 tests[22m[2m)[22m[90m 17[2mms[22m[39m
- [32m✓[39m src/server/explainPlugin.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/lib/explain.test.ts [2m([22m[2m24 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/server/explainPlugin.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 9[2mms[22m[39m
 
-[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
-
-[31m[1m[7m FAIL [27m[22m[39m src/lib/durationFeedback.test.ts[2m > [22mPractice 13: duration feedback regression[2m > [22mrejects 121 minutes with actionable feedback and preserves bookings
-[31m[1mAssertionError[22m: expected [ Array(1) ] to deeply equal [ Array(1) ][39m
-
-[32m- Expected[39m
-[31m+ Received[39m
-
-[2m  Array [[22m
-[32m-   "Requested duration: 121 minutes. Maximum allowed: 120 minutes. Shorten the interval and try again.",[39m
-[31m+   "Interval is 121 minutes long, which exceeds the 120-minute maximum.",[39m
-[2m  ][22m
-
-[36m [2m❯[22m src/lib/durationFeedback.test.ts:[2m22:28[22m[39m
-    [90m 20| [39m
-    [90m 21| [39m    [34mexpect[39m(result[33m.[39mdecision)[33m.[39m[34mtoBe[39m([32m'unavailable'[39m)[33m;[39m
-    [90m 22| [39m    [34mexpect[39m(result[33m.[39mreasons)[33m.[39m[34mtoEqual[39m([
-    [90m   | [39m                           [31m^[39m
-    [90m 23| [39m      [32m'Requested duration: 121 minutes. Maximum allowed: 120 minutes. [39m…
-    [90m 24| [39m    ])[33m;[39m
-
-[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
-
-[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (5)[39m
-[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m61 passed[39m[22m[90m (62)[39m
-[2m   Start at [22m 18:18:35
-[2m   Duration [22m 1.32s[2m (transform 227ms, setup 0ms, collect 408ms, tests 53ms, environment 1ms, prepare 873ms)[22m
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m62 passed[39m[22m[90m (62)[39m
+[2m   Start at [22m 18:20:34
+[2m   Duration [22m 1.30s[2m (transform 265ms, setup 0ms, collect 450ms, tests 42ms, environment 1ms, prepare 649ms)[22m
 
